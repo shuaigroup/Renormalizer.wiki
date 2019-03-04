@@ -5,7 +5,7 @@ ephMPS runs on both CPU and GPU. It is recommended to install CPU-only version f
 ## Python environment
 There are various ways to prepare a Python environment for ephMPS. Here we recommend using Anaconda (both 2 or 3 are ok) as a package and environment manager.
 ### Install Anaconda
-You can skip this step if you already have access to Anaconda.
+You can skip this step if you already have access to Anaconda. For Linux users, don't worry if you don't have the root privilege -- installing Anaconda doesn't require root.
 #### Download
 For students in Tsinghua, Anaconda can be downloaded from *[tuna](https://tuna.tsinghua.edu.cn/)* free of network charge. You can simply think of *tuna* as a cloud disk inside Tsinghua. **[Download](https://mirrors.tuna.tsinghua.edu.cn/anaconda/archive/)**.
 There are lots of links in the download page, just choose a correct version for your system and use a relative newer version (at the bottom).
@@ -58,3 +58,18 @@ ephMPS relies on lots of other Python packages to run. We recommend using `pip` 
 ```
 pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
 ```
+To install the required packages:
+1. Enter the `ephMPS` directory. You should be able to find a `requirements.txt` file.
+2. Double check again you're using the correct Python environment
+3. install dependencies with:
+    ```
+    pip install -r requirements.txt
+    ```
+### Run tests
+To run tests, simply use the `pytest` command (which is installed in the previous step):
+```
+pytest
+```
+The tests should run for 10-20 minutes depending on the performance of your platform. Have a break. If the session starts, though not over yet, usually there's no problem.
+
+If the test passes, congrats! You now have ephMPS running.
