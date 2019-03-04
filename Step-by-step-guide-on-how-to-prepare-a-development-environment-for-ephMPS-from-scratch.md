@@ -42,4 +42,19 @@ To use this environment:
 * For Linux users, use `source activate ephMPS`
 * For Windows users, use `activate ephMPS`
 
-You may notice that the name of your environment is added to you command line interface. Use `Python --version` to ensure that you're using Python 3.6. For Linux users, you can also use `which python` to see where your Python program locates.
+You may notice that the name of your environment is added to you command line interface. 
+
+To verify the environment is activated, use `Python --version` to ensure that you're using Python 3.6. For Linux users, you can also use `which python` to see where your Python program locates. It should locates under a directory like `~/anaconda/envs/ephMPS/bin/` (Note the environment name `ephMPS` in the path).
+
+## Download ephMPS and run tests
+### Download ephMPS
+* If you wish to develop ephMPS, `Git` is a necessary tool. Learning `Git` is beyond the scope of this guide. We assume you already know basic knowledge of `Git` and how to download ephMPS using `Git`. After cloned the project, please switch to `wtli-develop` branch which is the currently active brach:
+    ```
+    git checkout wtli-develop
+    ```
+* If you simply wish to try out ephMPS, you can [download](https://github.com/jjren/ephMPS/archive/wtli-develop.zip) the source files directly.
+### Install Python packages
+ephMPS relies on lots of other Python packages to run. We recommend using `pip` to install these packages. Again, for students in Tsinghua, *tuna* makes life easier. According to the [official document](https://mirrors.tuna.tsinghua.edu.cn/help/pypi/), we only need to do:
+```
+pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
+```
