@@ -55,14 +55,15 @@ For Linux users, use `bash` to run the installation script.
 After you have installed Anaconda, you can test your installation using `conda` command (For windows users, please use a command line interface).
 
 ### Create an environment
-For students inside Tsinghua, *tuna* can be used to speed up preparing the environment by providing maximum download speed (and again saves network charge). See [this page](https://mirrors.tuna.tsinghua.edu.cn/help/anaconda/) for the official document. In short, use the following command:
+The next step is to create a Python environment for ephMPS using Anaconda. For students inside Tsinghua, *tuna* can be used to speed up preparing the environment by providing maximum download speed (and again saves network charge). See [this page](https://mirrors.tuna.tsinghua.edu.cn/help/anaconda/) for the official document. In short, use the following command:
 ```
 conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free/
 conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/
 conda config --set show_channel_urls yes
 ```
 to let Anaconda know it can download resources it needs from *tuna*.
-Then let's create a Python environment for ephMPS. Two things must be taken into consideration while creating a Python environment:
+
+Then, let's create a Python environment for ephMPS. Two things must be taken into consideration while creating a Python environment:
 * Python version. **Python version higher than Python 3.5 is required for ephMPS**. We recommend using Python 3.6 as it is more stable than Python 3.7.
 * Name of the environment. Choose anything you like. **In this guide we are going to use `ephMPS` as it is the name of the project**.
 
@@ -93,6 +94,7 @@ ephMPS relies on lots of other Python packages to run. We recommend using `pip` 
 pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
 ```
 to let `pip` download from *tuna*. 
+
 Now, to install the required packages:
 1. Enter the `ephMPS` directory. You should be able to find a `requirements.txt` file.
 2. Double check again you're using the correct Python environment
