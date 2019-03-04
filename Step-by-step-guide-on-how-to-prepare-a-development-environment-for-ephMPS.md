@@ -8,7 +8,10 @@ There are various ways to prepare a Python environment for ephMPS. Here we recom
 You can skip this step if you already have access to Anaconda.
 #### Download
 For students in Tsinghua, Anaconda can be downloaded from *[tuna](https://tuna.tsinghua.edu.cn/)* free of network charge. You can simply think of *tuna* as a cloud disk inside Tsinghua. **[Download](https://mirrors.tuna.tsinghua.edu.cn/anaconda/archive/)**.
-There are lots of links in the download page, just choose a correct version for you system and use relative newer version (at the bottom).
+There are lots of links in the download page, just choose a correct version for your system and use a relative newer version (at the bottom).
+
+#### Installation
+For Linux users, use `bash` to run the installation script.
 
 For students outside Tsinghua, download Anaconda [here](https://www.anaconda.com/
 #### Verification
@@ -25,4 +28,7 @@ conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/f
 conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/
 conda config --set show_channel_urls yes
 ```
+Then create a Python environment. Two things must be taken into consideration while creating a Python environment:
+* Python version. **Python version higher than Python 3.5 is required for ephMPS**. We recommend using Python 3.6 as it is more stable than Python 3.7.
+* Name of the environment. Choose anything you like. We recommand using `ephMPS` as it as the name of the project.
 
