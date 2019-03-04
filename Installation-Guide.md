@@ -12,11 +12,26 @@
     + [Download ephMPS](#download-ephmps)
     + [Install Python packages](#install-python-packages)
     + [Run tests](#run-tests)
+- [GPU-support](#gpu-support)
+  * [Overview](#overview-1)
+  * [Install CUDA](#install-cuda)
+    + [(Optional) Install nvtop](#(optional)-install-nvtop)
+  * [Install cupy](#install-cupy)
+    + [Verify cupy](#verify-cupy)
+  * [Run tests](#run-tests-1)
+- [Further readings](#further-readings)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
+
 # Overview
-ephMPS runs on both CPU and GPU. It is recommended to install CPU-only version first, then GPU support. The CPU-only version runs on Windows/MacOS/Linux, whereas the GPU support is only tested on Linux. As operations on MacOS are similar to those on Linux, from now on we'll only talk about Windows and Linux.
+This is a step by step guide on how to prepare a environment for ephMPS from scratch.
+
+ephMPS runs on both CPU and GPU. It is recommended to install CPU-only version first, then GPU support. 
+
+The CPU-only version runs on Windows/MacOS/Linux, whereas the GPU support is only tested on Linux. 
+
+As operations on MacOS are similar to those on Linux, from now on we'll only talk about Windows and Linux.
 
 # CPU-only version installation
 
@@ -31,7 +46,7 @@ There are lots of links in the download page, just choose a correct version for 
 #### Installation
 For Linux users, use `bash` to run the installation script.
 
-For students outside Tsinghua, download Anaconda [here](https://www.anaconda.com/
+For students outside Tsinghua, download Anaconda [here](https://www.anaconda.com/)
 #### Verification
 After you have installed Anaconda, test your installation using `conda` command (For windows users, please use a command line interface).
 #### Why would I need Anaconda? I already have Python
@@ -49,7 +64,8 @@ conda config --set show_channel_urls yes
 ```
 Then create a Python environment. Two things must be taken into consideration while creating a Python environment:
 * Python version. **Python version higher than Python 3.5 is required for ephMPS**. We recommend using Python 3.6 as it is more stable than Python 3.7.
-* Name of the environment. Choose anything you like. We recommend using `ephMPS` as it as the name of the project.
+* Name of the environment. Choose anything you like. We recommend using `ephMPS` as it as the name of the project. **From now on we'll `ephMPS` to indicate the name of the environment!**
+
 With Python version and name of the environment determined, create the environment using the following command
 ```
 conda create -n ephMPS python=3.6 -y
@@ -90,4 +106,62 @@ pytest
 ```
 The tests should run for 10-20 minutes depending on the performance of your platform. Have a break. If the session starts, though not over yet, usually there's no problem.
 
-If the test passes, congrats! You now have ephMPS running.
+After the tests finished, you may see lots of warnings, it doesn't matter. As long as you don't have any errors,  congrats! You now have ephMPS running.
+
+# GPU-support
+## Overview
+If you already have a CPU-only version working, add GPU-support to ephMPS is not complex. You don't have to reinstall anything, you just have to install a new package called [`cupy`](https://github.com/cupy/cupy), which is like a `NumPy` for GPU, and then ephMPS can run with GPU backend.
+
+If you currently don't have a CPU-only version, please follow [the steps](#cpu-only-version-installation) first. Of course, if you are confident enough and familar with ephMPS, you can mix the two seperate guides into one.
+
+A few things to notice before we start:
+* GPU support is only tested under Linux. If you're using Windows or MacOS and something unexpected happens, there could be lots of reasons and fixing the issue might take a while (maybe forever). So we highly recommend a Linux environment for GPU-support.
+* Make sure you have a decent NVIDIA GPU. We have to install [CUDA](https://developer.nvidia.com/cuda-toolkit) for GPU support, but it doesn't support very old GPU, integrated GPU or AMD GPU.
+## Install CUDA
+Install CUDA following the [official document](https://docs.nvidia.com/cuda/cuda-quick-start-guide/index.html). All CUDA version later than 8.0 (included) should be OK. Use Google well if you met any trouble while following the steps in the document. **Be sure to verify your installation**.
+### (Optional) Install nvtop
+[`nvtop`](https://github.com/Syllo/nvtop) is a handy tool to monitor GPU usage. The installation procedure can be quite formidable if you are not familar with how to use Git and install software from source files. Feel free to skip this step.
+## Install cupy
+After CUDA is installed and verified, you can install `cupy` using following commands. Remember when you install something you have to make sure you're in correct Python environment!
+```
+(For CUDA 8.0)
+$ pip install cupy-cuda80
+
+(For CUDA 9.0)
+$ pip install cupy-cuda90
+
+(For CUDA 9.1)
+$ pip install cupy-cuda91
+
+(For CUDA 9.2)
+$ pip install cupy-cuda92
+
+(For CUDA 10.0)
+$ pip install cupy-cuda100
+```
+### Verify cupy
+Sometimes `cupy` can be successfully installed but actually not working. You can run a simple script to test if it's working or not:
+```
+import cupy as cp
+a = cp.random.rand(100, 100)
+b = cp.dot(a, a)
+print(b.sum())
+```
+Of course you can run anything else to test the functions. If any error happens, usually it's because the CUDA environment is not correct. Please verify your CUDA installation again and make sure you haven't installed multiple versions of cupy. As a last resort, you can delete the whole Python environment and start over:
+```
+conda env remove ephMPS
+``` 
+It won't take lots of time if you're using *tuna*.
+## Run tests
+Just as what we do in the CPU-only version, use
+```
+pytest
+``` 
+and wait. 
+
+During the test, you can monitor the GPU usage by `nvidia-smi` or `nvtop`. Moderate GPU usage is expected. If GPU usage is zero, probably ephMPS still runs on CPU. Make sure the python interpreter running the tests can import `cupy`.
+
+If the test is using GPU and passed, congrats! You can now enjoy 10x performance boost on reasonable ephMPS calculations.
+
+# Further readings
+To be updated.
