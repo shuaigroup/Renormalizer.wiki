@@ -1,3 +1,21 @@
+# Table of contents
+- [Overview](#overview)
+- [CPU-only version installation](#cpu-only-version-installation)
+  * [Python environment](#python-environment)
+    + [Install Anaconda](#install-anaconda)
+      - [Download](#download)
+      - [Installation](#installation)
+      - [Verification](#verification)
+      - [Why would I need Anaconda? I already have Python](#why-would-i-need-anaconda--i-already-have-python)
+    + [Create an environment](#create-an-environment)
+  * [Download ephMPS and run tests](#download-ephmps-and-run-tests)
+    + [Download ephMPS](#download-ephmps)
+    + [Install Python packages](#install-python-packages)
+    + [Run tests](#run-tests)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+# Overview
 ephMPS runs on both CPU and GPU. It is recommended to install CPU-only version first, then GPU support. The CPU-only version runs on Windows/MacOS/Linux, whereas the GPU support is only tested on Linux. As operations on MacOS are similar to those on Linux, from now on we'll only talk about Windows and Linux.
 
 # CPU-only version installation
