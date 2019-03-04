@@ -17,6 +17,12 @@ After you have installed Anaconda, test your installation using `conda` command 
 Anaconda manages *environments*. If you use Python frequently enough, one day you'll face problems similar to this: project A runs on Python 3.5 but not Python 3.6, project B runs only on Python3.6, how could I develop project A and project B on the same machine? Anaconda can help you solve these problems with ease.
 If you find the installation of Anaconda annoying and you already have a Python3.6, in theory, you can skip the installation and use your Python directly.
 
-Anaconda has also lots of other cool features, you'll learn more while you're usnig it.
+Anaconda has also lots of other cool features, you'll learn more while you're using it.
 ### Create an environment
+For students inside Tsinghua, *tuna* can be used to speed up preparing the environment by providing maximum download speed (and again saves network charge). See [this page](https://mirrors.tuna.tsinghua.edu.cn/help/anaconda/) for the official document. In short, use the following command:
+```
+conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free/
+conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/
+conda config --set show_channel_urls yes
+```
 
