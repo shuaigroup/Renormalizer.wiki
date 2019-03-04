@@ -1,13 +1,21 @@
 ephMPS runs on both CPU and GPU. It is recommended to install CPU-only version first, then GPU support. The CPU-only version runs on windows/MacOS/Linux, whereas the GPU support is only tested on Linux.
 
-## CPU-only version installation
+# CPU-only version installation
 
-### Python environment
+## Python environment
 There are various ways to prepare a Python environment for ephMPS. Here we recommend using Anaconda (both 2 or 3 are ok) as a package and environment manager.
-#### Download Anaconda
+### Install Anaconda
 You can skip this step if you already have access to Anaconda.
-
+#### Download
 For students in Tsinghua, Anaconda can be downloaded from *[tuna](https://tuna.tsinghua.edu.cn/)* free of network charge. You can simply think of *tuna* as a cloud disk inside Tsinghua. **[Download](https://mirrors.tuna.tsinghua.edu.cn/anaconda/archive/)**.
 There are lots of links in the download page, just choose a correct version for you system and use relative newer version (at the bottom).
 
-for students outside Tsinghua, download Anaconda [here](https://www.anaconda.com/distribution/).
+For students outside Tsinghua, download Anaconda [here](https://www.anaconda.com/
+#### Verification
+After you have installed Anaconda, test your installation using `conda` command (For windows users, please use a command line interface).
+#### Why would I need Anaconda? I already have Python
+Anaconda manages *environments*. If you use Python frequently enough, one day you'll face problems similar to this: project A runs on Python 3.5 but not Python 3.6, project B runs only on Python3.6, how could I develop project A and project B on the same machine? Anaconda can help you solve these problems with ease.
+
+Anaconda has also lots of other cool features, you'll learn more while you're usnig it.
+### Create an environment
+
