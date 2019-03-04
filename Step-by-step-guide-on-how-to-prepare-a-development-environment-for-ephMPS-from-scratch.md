@@ -1,4 +1,4 @@
-ephMPS runs on both CPU and GPU. It is recommended to install CPU-only version first, then GPU support. The CPU-only version runs on windows/MacOS/Linux, whereas the GPU support is only tested on Linux.
+ephMPS runs on both CPU and GPU. It is recommended to install CPU-only version first, then GPU support. The CPU-only version runs on Windows/MacOS/Linux, whereas the GPU support is only tested on Linux. As operations on MacOS are similar to those on Linux, from now on we'll only talk about Windows and Linux.
 
 # CPU-only version installation
 
@@ -18,6 +18,7 @@ For students outside Tsinghua, download Anaconda [here](https://www.anaconda.com
 After you have installed Anaconda, test your installation using `conda` command (For windows users, please use a command line interface).
 #### Why would I need Anaconda? I already have Python
 Anaconda manages *environments*. If you use Python frequently enough, one day you'll face problems similar to this: project A runs on Python 3.5 but not Python 3.6, project B runs only on Python3.6, how could I develop project A and project B on the same machine? Anaconda can help you solve these problems with ease.
+
 If you find the installation of Anaconda annoying and you already have a Python3.6, in theory, you can skip the installation and use your Python directly.
 
 Anaconda has also lots of other cool features, you'll learn more while you're using it.
@@ -30,5 +31,15 @@ conda config --set show_channel_urls yes
 ```
 Then create a Python environment. Two things must be taken into consideration while creating a Python environment:
 * Python version. **Python version higher than Python 3.5 is required for ephMPS**. We recommend using Python 3.6 as it is more stable than Python 3.7.
-* Name of the environment. Choose anything you like. We recommand using `ephMPS` as it as the name of the project.
+* Name of the environment. Choose anything you like. We recommend using `ephMPS` as it as the name of the project.
+With Python version and name of the environment determined, create the environment using the following command
+```
+conda create -n ephMPS python=3.6 -y
+```
+This might take 1 to 20 minutes depending on network situations. After the process finished, you'll have a Python environment named `ephMPS` managed by Anaconda.
 
+To use this environment:
+* For Linux users, use `source activate ephMPS`
+* For Windows users, use `activate ephMPS`
+
+You may notice that the name of your environment is added to you command line interface. Use `Python --version` to ensure that you're using Python 3.6. For Linux users, you can also use `which python` to see where your Python program locates.
