@@ -2,10 +2,8 @@
 - [Overview](#overview)
 - [CPU-only version installation](#cpu-only-version-installation)
   * [Python environment](#python-environment)
+    + [Why you need Anaconda when you already have Python](#why-you-need-anaconda-when-you-already-have-python)
     + [Install Anaconda](#install-anaconda)
-      - [Downloading and installation](#downloading-and-installation)
-      - [Verification](#verification)
-      - [Why would I need Anaconda? I already have Python](#why-would-i-need-anaconda--i-already-have-python)
     + [Create an environment](#create-an-environment)
   * [Download ephMPS and run tests](#download-ephmps-and-run-tests)
     + [Download ephMPS](#download-ephmps)
@@ -19,6 +17,7 @@
     + [Verify cupy](#verify-cupy)
   * [Run tests](#run-tests-1)
 - [Further readings](#further-readings)
+
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
@@ -36,9 +35,15 @@ As operations on MacOS are similar to those on Linux, from now on we'll only tal
 
 ## Python environment
 There are various ways to prepare a Python environment for ephMPS. Here we recommend using Anaconda (both 2 or 3 are ok) as a package and environment manager.
+### Why you need Anaconda when you already have Python
+Anaconda manages *environments*. If you use Python frequently enough, one day you'll face problems similar to this: project A runs on Python 3.5 but not Python 3.6, project B runs only on Python 3.6, how could I develop project A and project B on the same machine? Anaconda can help you solve these problems with ease.
+
+If you find the installation of Anaconda annoying and you already have Python 3.6, in theory, you can skip the installation and use your Python directly.
+
+Anaconda has lots of other cool features, you'll learn more while you're using it.
 ### Install Anaconda
 You can skip this step if you already have access to Anaconda. For Linux users, don't worry if you don't have the root privilege -- installing Anaconda doesn't require root.
-#### Downloading and installation
+
 For students in Tsinghua, Anaconda can be downloaded from *[tuna](https://tuna.tsinghua.edu.cn/)* free of network charge. You can simply think of *tuna* as a cloud disk inside Tsinghua.
 
 There are lots of links in the [download page](https://mirrors.tuna.tsinghua.edu.cn/anaconda/archive/). You need to choose a correct version for your operating system and preferably a relatively newer version (at the bottom of the page).
@@ -47,14 +52,8 @@ For students outside Tsinghua, please download Anaconda [here](https://www.anaco
 
 For Linux users, use `bash` to run the installation script.
 
-#### Verification
 After you have installed Anaconda, you can test your installation using `conda` command (For windows users, please use a command line interface).
-#### Why would I need Anaconda? I already have Python
-Anaconda manages *environments*. If you use Python frequently enough, one day you'll face problems similar to this: project A runs on Python 3.5 but not Python 3.6, project B runs only on Python 3.6, how could I develop project A and project B on the same machine? Anaconda can help you solve these problems with ease.
 
-If you find the installation of Anaconda annoying and you already have Python 3.6, in theory, you can skip the installation and use your Python directly.
-
-Anaconda has lots of other cool features, you'll learn more while you're using it.
 ### Create an environment
 For students inside Tsinghua, *tuna* can be used to speed up preparing the environment by providing maximum download speed (and again saves network charge). See [this page](https://mirrors.tuna.tsinghua.edu.cn/help/anaconda/) for the official document. In short, use the following command:
 ```
