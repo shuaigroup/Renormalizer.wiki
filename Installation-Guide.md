@@ -63,8 +63,8 @@ conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/f
 conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/
 conda config --set show_channel_urls yes
 ```
-to make sure conda downloads resources it needs from *tuna*.
-Then le's create a Python environment for ephMPS. Two things must be taken into consideration while creating a Python environment:
+to let Anaconda know it can download resources it needs from *tuna*.
+Then let's create a Python environment for ephMPS. Two things must be taken into consideration while creating a Python environment:
 * Python version. **Python version higher than Python 3.5 is required for ephMPS**. We recommend using Python 3.6 as it is more stable than Python 3.7.
 * Name of the environment. Choose anything you like. **In this guide we are going to use `ephMPS` as it is the name of the project**.
 
@@ -72,7 +72,7 @@ With Python version and name of the environment determined, create the environme
 ```
 conda create -n ephMPS python=3.6 -y
 ```
-This might take 1 to 20 minutes depending on network situations. After the process finished, you'll have a Python environment named `ephMPS` managed by Anaconda.
+This might take 1 to 20 minutes depending on network conditions. After the process finished, you'll have a Python environment named `ephMPS` managed by Anaconda.
 
 To use this environment:
 * For Linux users, use `source activate ephMPS`
@@ -94,7 +94,8 @@ ephMPS relies on lots of other Python packages to run. We recommend using `pip` 
 ```
 pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
 ```
-To install the required packages:
+to let `pip` download from *tuna*. 
+Now, to install the required packages:
 1. Enter the `ephMPS` directory. You should be able to find a `requirements.txt` file.
 2. Double check again you're using the correct Python environment
 3. install dependencies with:
@@ -106,9 +107,9 @@ To run tests, simply use the `pytest` command (which is installed in the previou
 ```
 pytest
 ```
-The tests should run for 10-20 minutes depending on the performance of your platform. Have a break. If the session starts, though not over yet, usually there's no problem.
+The tests should run for 10-20 minutes depending on the computational power of your platform.
 
-After the tests finished, you may see lots of warnings, it doesn't matter. As long as you don't have any errors,  congrats! You now have ephMPS running.
+After the tests finished, you may see lots of warnings which don't really matter. As long as there're no errors, your installation of ephMPS is successful.
 
 # GPU-support
 ## Overview
