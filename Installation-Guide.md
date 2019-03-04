@@ -25,7 +25,7 @@
 
 
 # Overview
-This is a step by step guide on how to prepare a environment for ephMPS from scratch.
+This is a step by step guide on how to prepare an environment for ephMPS from scratch.
 
 ephMPS runs on both CPU and GPU. It is recommended to install CPU-only version first, then GPU support. 
 
@@ -41,7 +41,7 @@ There are various ways to prepare a Python environment for ephMPS. Here we recom
 You can skip this step if you already have access to Anaconda. For Linux users, don't worry if you don't have the root privilege -- installing Anaconda doesn't require root.
 #### Download
 For students in Tsinghua, Anaconda can be downloaded from *[tuna](https://tuna.tsinghua.edu.cn/)* free of network charge. You can simply think of *tuna* as a cloud disk inside Tsinghua. **[Download](https://mirrors.tuna.tsinghua.edu.cn/anaconda/archive/)**.
-There are lots of links in the download page, just choose a correct version for your system and use a relative newer version (at the bottom).
+There are lots of links in the download page, just choose a correct version for your system and use a relatively newer version (at the bottom).
 
 #### Installation
 For Linux users, use `bash` to run the installation script.
@@ -76,13 +76,13 @@ To use this environment:
 * For Linux users, use `source activate ephMPS`
 * For Windows users, use `activate ephMPS`
 
-You may notice that the name of your environment is added to you command line interface. 
+You may notice that the name of your environment is added to your command line interface. 
 
-To verify the environment is activated, use `Python --version` to ensure that you're using Python 3.6. For Linux users, you can also use `which python` to see where your Python program locates. It should locates under a directory like `~/anaconda/envs/ephMPS/bin/` (Note the environment name `ephMPS` in the path).
+To verify the environment is activated, use `Python --version` to ensure that you're using Python 3.6. For Linux users, you can also use `which python` to see where your Python program locates. It should locate under a directory like `~/anaconda/envs/ephMPS/bin/` (Note the environment name `ephMPS` in the path).
 
 ## Download ephMPS and run tests
 ### Download ephMPS
-* If you wish to develop ephMPS, `Git` is a necessary tool. Learning `Git` is beyond the scope of this guide. We assume you already know basic knowledge of `Git` and how to download ephMPS using `Git`. After cloned the project, please switch to `wtli-develop` branch which is the currently active brach:
+* If you wish to develop ephMPS, `Git` is a necessary tool. Learning `Git` is beyond the scope of this guide. We assume you already know basic knowledge of `Git` and how to download ephMPS using `Git`. After cloning the project, please switch to `wtli-develop` branch which is the currently active branch:
     ```
     git checkout wtli-develop
     ```
@@ -112,7 +112,7 @@ After the tests finished, you may see lots of warnings, it doesn't matter. As lo
 ## Overview
 If you already have a CPU-only version working, add GPU-support to ephMPS is not complex. You don't have to reinstall anything, you just have to install a new package called [`cupy`](https://github.com/cupy/cupy), which is like a `NumPy` for GPU, and then ephMPS can run with GPU backend.
 
-If you currently don't have a CPU-only version, please follow [the steps](#cpu-only-version-installation) first. Of course, if you are confident enough and familar with ephMPS, you can mix the two seperate guides into one.
+If you currently don't have a CPU-only version, please follow [the steps](#cpu-only-version-installation) first. Of course, if you are confident enough and familiar with ephMPS, you can mix the two separate guides into one.
 
 A few things to notice before we start:
 * GPU support is only tested under Linux. If you're using Windows or MacOS and something unexpected happens, there could be lots of reasons and fixing the issue might take a while (maybe forever). So we highly recommend a Linux environment for GPU-support.
@@ -120,9 +120,9 @@ A few things to notice before we start:
 ## Install CUDA
 Install CUDA following the [official document](https://docs.nvidia.com/cuda/cuda-quick-start-guide/index.html). All CUDA version later than 8.0 (included) should be OK. Use Google well if you met any trouble while following the steps in the document. **Be sure to verify your installation**.
 ### (Optional) Install nvtop
-[`nvtop`](https://github.com/Syllo/nvtop) is a handy tool to monitor GPU usage. The installation procedure can be quite formidable if you are not familar with how to use Git and install software from source files. Feel free to skip this step.
+[`nvtop`](https://github.com/Syllo/nvtop) is a handy tool to monitor GPU usage. The installation procedure can be quite formidable if you are not familiar with how to use Git and install software from source files. Feel free to skip this step.
 ## Install cupy
-After CUDA is installed and verified, you can install `cupy` using following commands. Remember when you install something you have to make sure you're in correct Python environment!
+After CUDA is installed and verified, you can install `cupy` using the following commands. Remember when you install something you have to make sure you're in the correct Python environment!
 ```
 (For CUDA 8.0)
 $ pip install cupy-cuda80
@@ -147,7 +147,7 @@ a = cp.random.rand(100, 100)
 b = cp.dot(a, a)
 print(b.sum())
 ```
-Of course you can run anything else to test the functions. If any error happens, usually it's because the CUDA environment is not correct. Please verify your CUDA installation again and make sure you haven't installed multiple versions of cupy. As a last resort, you can delete the whole Python environment and start over:
+Of course, you can run anything else to test the functions. If any error happens, usually it's because the CUDA environment is not correct. Please verify your CUDA installation again and make sure you haven't installed multiple versions of cupy. As a last resort, you can delete the whole Python environment and start over:
 ```
 conda env remove ephMPS
 ``` 
