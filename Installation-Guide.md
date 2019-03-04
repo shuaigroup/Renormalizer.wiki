@@ -39,22 +39,23 @@ As operations on MacOS are similar to those on Linux, from now on we'll only tal
 There are various ways to prepare a Python environment for ephMPS. Here we recommend using Anaconda (both 2 or 3 are ok) as a package and environment manager.
 ### Install Anaconda
 You can skip this step if you already have access to Anaconda. For Linux users, don't worry if you don't have the root privilege -- installing Anaconda doesn't require root.
-#### Download
-For students in Tsinghua, Anaconda can be downloaded from *[tuna](https://tuna.tsinghua.edu.cn/)* free of network charge. You can simply think of *tuna* as a cloud disk inside Tsinghua. **[Download](https://mirrors.tuna.tsinghua.edu.cn/anaconda/archive/)**.
-There are lots of links in the download page, just choose a correct version for your system and use a relatively newer version (at the bottom).
+#### Downloading and installation
+For students in Tsinghua, Anaconda can be downloaded from *[tuna](https://tuna.tsinghua.edu.cn/)* free of network charge. You can simply think of *tuna* as a cloud disk inside Tsinghua.
 
-#### Installation
+There are lots of links in the [download page](https://mirrors.tuna.tsinghua.edu.cn/anaconda/archive/). You need to choose a correct version for your operating system and preferably a relatively newer version (at the bottom of the page).
+
+For students outside Tsinghua, please download Anaconda [here](https://www.anaconda.com/)
+
 For Linux users, use `bash` to run the installation script.
 
-For students outside Tsinghua, download Anaconda [here](https://www.anaconda.com/)
 #### Verification
-After you have installed Anaconda, test your installation using `conda` command (For windows users, please use a command line interface).
+After you have installed Anaconda, you can test your installation using `conda` command (For windows users, please use a command line interface).
 #### Why would I need Anaconda? I already have Python
-Anaconda manages *environments*. If you use Python frequently enough, one day you'll face problems similar to this: project A runs on Python 3.5 but not Python 3.6, project B runs only on Python3.6, how could I develop project A and project B on the same machine? Anaconda can help you solve these problems with ease.
+Anaconda manages *environments*. If you use Python frequently enough, one day you'll face problems similar to this: project A runs on Python 3.5 but not Python 3.6, project B runs only on Python 3.6, how could I develop project A and project B on the same machine? Anaconda can help you solve these problems with ease.
 
-If you find the installation of Anaconda annoying and you already have a Python3.6, in theory, you can skip the installation and use your Python directly.
+If you find the installation of Anaconda annoying and you already have Python 3.6, in theory, you can skip the installation and use your Python directly.
 
-Anaconda has also lots of other cool features, you'll learn more while you're using it.
+Anaconda has lots of other cool features, you'll learn more while you're using it.
 ### Create an environment
 For students inside Tsinghua, *tuna* can be used to speed up preparing the environment by providing maximum download speed (and again saves network charge). See [this page](https://mirrors.tuna.tsinghua.edu.cn/help/anaconda/) for the official document. In short, use the following command:
 ```
@@ -62,9 +63,10 @@ conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/f
 conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/
 conda config --set show_channel_urls yes
 ```
-Then create a Python environment. Two things must be taken into consideration while creating a Python environment:
+to make sure conda downloads resources it needs from *tuna*.
+Then le's create a Python environment for ephMPS. Two things must be taken into consideration while creating a Python environment:
 * Python version. **Python version higher than Python 3.5 is required for ephMPS**. We recommend using Python 3.6 as it is more stable than Python 3.7.
-* Name of the environment. Choose anything you like. We recommend using `ephMPS` as it as the name of the project. **From now on we'll `ephMPS` to indicate the name of the environment!**
+* Name of the environment. Choose anything you like. **In this guide we are going to use `ephMPS` as it is the name of the project**.
 
 With Python version and name of the environment determined, create the environment using the following command
 ```
