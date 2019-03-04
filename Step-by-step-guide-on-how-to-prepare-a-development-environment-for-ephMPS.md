@@ -15,6 +15,7 @@ For students outside Tsinghua, download Anaconda [here](https://www.anaconda.com
 After you have installed Anaconda, test your installation using `conda` command (For windows users, please use a command line interface).
 #### Why would I need Anaconda? I already have Python
 Anaconda manages *environments*. If you use Python frequently enough, one day you'll face problems similar to this: project A runs on Python 3.5 but not Python 3.6, project B runs only on Python3.6, how could I develop project A and project B on the same machine? Anaconda can help you solve these problems with ease.
+If you find the installation of Anaconda annoying and you already have a Python3.6, in theory, you can skip the installation and use your Python directly.
 
 Anaconda has also lots of other cool features, you'll learn more while you're usnig it.
 ### Create an environment
