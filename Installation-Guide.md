@@ -23,9 +23,9 @@
 
 
 # Overview
-This is a step by step guide on how to prepare an environment for ephMPS from scratch.
+This is a step by step guide on how to prepare an environment for ephMPS from scratch. Although the name of this guide is `installation guide`, we actually don't "install" ephMPS. What we achieve in this guide is to put source files of ephMPS in your computer and prepare a Python environment that can run it.
 
-ephMPS runs on both CPU and GPU. It is recommended to install CPU-only version first, then GPU support. 
+ephMPS runs on both CPU and GPU. It is recommended to install CPU-only version first, then GPU support (if possible).
 
 The CPU-only version runs on Windows/MacOSX/Linux, whereas the GPU support is only tested on Linux. 
 
@@ -112,11 +112,11 @@ Now, to install the required packages:
     pip install -r requirements.txt
     ```
 ### Run tests
-To run tests, simply use the `pytest` command (which is installed in the previous step):
+To run tests, simply use the `pytest` command (which is installed in the previous step) in your ephMPS source code directory :
 ```
 pytest
 ```
-The tests should run for 10-20 minutes depending on the computational power of your platform.
+This tool will collet tests in ephMPS and run them. The tests should run for 10-20 minutes depending on the computational power of your platform.
 
 After the tests finished, you may see lots of warnings which don't really matter. As long as there're no errors, your installation of ephMPS is successful.
 
