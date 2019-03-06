@@ -97,7 +97,7 @@ To verify the environment is activated, use `Python --version` to ensure that yo
     git checkout wtli-develop
     ```
 * If you simply wish to try out ephMPS, you can [download](https://github.com/jjren/ephMPS/archive/wtli-develop.zip) the source files directly.
-### Install Python packages
+### Install dependencies
 ephMPS relies on lots of other Python packages to run. We recommend using `pip` to install these packages. Again, for students in Tsinghua, *tuna* makes life easier. According to the [official document](https://mirrors.tuna.tsinghua.edu.cn/help/pypi/), we only need to do:
 ```
 pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
@@ -112,13 +112,13 @@ Now, to install the required packages:
     pip install -r requirements.txt
     ```
 ### Run tests
-To run tests, simply use the `pytest` command (which is installed in the previous step) in your ephMPS source code directory :
+To run tests, simply use the `pytest` command (which is installed in the previous step) in your ephMPS source code directory:
 ```
 pytest
 ```
-This tool will collet tests in ephMPS and run them. The tests should run for 10-20 minutes depending on the computational power of your platform.
+This tool will collect tests in ephMPS and run them. The tests should run for 10-20 minutes depending on the computational power of your platform.
 
-After the tests finished, you may see lots of warnings which don't really matter. As long as there're no errors, your installation of ephMPS is successful.
+After the tests finished, you may see lots of warnings which don't really matter. As long as there're no errors, your "installation" of ephMPS is successful.
 
 # GPU-support
 ## Overview
