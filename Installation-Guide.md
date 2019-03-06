@@ -52,7 +52,7 @@ For students outside Tsinghua, please download Anaconda [here](https://www.anaco
 
 For Linux users, use `bash` to run the installation script.
 
-After you have installed Anaconda, you can test your installation using `conda` command (For windows users, please use a command line interface).
+After you have installed Anaconda, you can test your installation using `conda` command. Anaconda has a graphic user interface for MacOSX and Windows, however we recommend using a command line interface. If your command line can't find `conda`, please try to locate where `conda` is installed and add `conda` (`conda.exe` for windows) to your system environment `PATH`.
 
 ### Create an environment
 The next step is to create a Python environment for ephMPS using Anaconda. For students inside Tsinghua, *tuna* can be used to speed up preparing the environment by providing maximum download speed (and again saves network charge). See [this page](https://mirrors.tuna.tsinghua.edu.cn/help/anaconda/) for the official document. In short, use the following command:
