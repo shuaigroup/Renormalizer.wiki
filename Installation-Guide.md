@@ -84,7 +84,7 @@ To use this environment:
 
 You may notice that the name of your environment is added to your command line interface. 
 
-To verify the environment is activated, use `Python --version` to ensure that you're using Python 3.6. For Linux users, you can also use `which python` to see where your Python program locates. It should locate under a directory like `~/anaconda/envs/ephMPS/bin/` (Note the environment name `ephMPS` in the path).
+To verify the environment is activated, use `Python --version` to ensure that you're using Python 3.6. You can also use `which python` (for Linux) or `where python` (for Windows) to see where your Python program locates. It should locate under a directory like `~/anaconda/envs/ephMPS/bin/` (Note the environment name `ephMPS` in the path).
 
 ## Download ephMPS and run tests
 ### Download ephMPS
