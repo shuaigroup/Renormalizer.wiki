@@ -27,9 +27,9 @@ This is a step by step guide on how to prepare an environment for ephMPS from sc
 
 ephMPS runs on both CPU and GPU. It is recommended to install CPU-only version first, then GPU support. 
 
-The CPU-only version runs on Windows/MacOS/Linux, whereas the GPU support is only tested on Linux. 
+The CPU-only version runs on Windows/MacOSX/Linux, whereas the GPU support is only tested on Linux. 
 
-As operations on MacOS are similar to those on Linux, from now on we'll only talk about Windows and Linux.
+As operations on MacOSX are similar to those on Linux, from now on we'll only talk about Windows and Linux.
 
 # CPU-only version installation
 
@@ -38,11 +38,16 @@ There are various ways to prepare a Python environment for ephMPS. Here we recom
 ### Why you need Anaconda when you already have Python
 Anaconda manages *environments*. If you use Python frequently enough, one day you'll face problems similar to this: project A runs on Python 3.5 but not Python 3.6, project B runs only on Python 3.6, how could I develop project A and project B on the same machine? Anaconda can help you solve these problems with ease.
 
-If you find the installation of Anaconda annoying and you already have Python 3.6, in theory, you can skip the installation and use your Python directly.
+Another common issue about python is that its environment screws up quite frequently. You may accidentally install multiple versions of the same package or delete some critical packages and then you'll get a strange error importing the package you want. Find out what went wrong can take hours and you just wish you can reinstall Python. Anaconda can help you reinstall Python clean and easy with 2-3 commands.
 
 Anaconda has lots of other cool features, you'll learn more while you're using it.
+
+If you find the installation of Anaconda annoying and you already have Python 3.6, in theory, you can skip the installation and use your Python directly.
+
 ### Install Anaconda
 You can skip this step if you already have access to Anaconda. For Linux users, don't worry if you don't have the root privilege -- installing Anaconda doesn't require root.
+
+A reminder to dirac2 users: both Anaconda2 and Anaconda3 have been installed on the cluster. Try `module load anaconda/3`.
 
 For students in Tsinghua, Anaconda can be downloaded from *[tuna](https://tuna.tsinghua.edu.cn/)* free of network charge. You can simply think of *tuna* as a cloud disk inside Tsinghua.
 
