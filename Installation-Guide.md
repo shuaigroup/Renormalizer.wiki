@@ -87,7 +87,7 @@ To verify the environment is activated, use `Python --version` to ensure that yo
     ```
     git clone https://github.com/jjren/ephMPS.git
     ```
-After cloning the project, please switch to `wtli-develop` branch which is the currently active branch:
+    After cloning the project, please switch to `wtli-develop` branch which is the currently active branch:
     ```
     git checkout wtli-develop
     ```
