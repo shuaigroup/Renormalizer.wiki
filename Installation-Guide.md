@@ -23,7 +23,7 @@
 
 
 # Overview
-This is a step by step guide on how to prepare an environment for ephMPS from scratch. Although the name of this guide is `installation guide`, we actually don't "install" ephMPS. What we achieve in this guide is to put source files of ephMPS in your computer and prepare a Python environment that can run it.
+This is a step by step guide on how to prepare an environment for ephMPS from scratch. Although the name of this guide is "installation guide", we actually don't "install" ephMPS. What we achieve in this guide is to put source files of ephMPS in your computer and prepare a Python environment that can run it.
 
 ephMPS runs on both CPU and GPU. It is recommended to install CPU-only version first, then GPU support (if possible).
 
