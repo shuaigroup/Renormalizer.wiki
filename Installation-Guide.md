@@ -83,7 +83,11 @@ To verify the environment is activated, use `Python --version` to ensure that yo
 
 ## Download ephMPS and run tests
 ### Download ephMPS
-* If you wish to develop ephMPS, `Git` is a necessary tool. Learning `Git` is beyond the scope of this guide. We assume you already know basic knowledge of `Git` and how to download ephMPS using `Git`. After cloning the project, please switch to `wtli-develop` branch which is the currently active branch:
+* If you wish to develop ephMPS, `Git` is a necessary tool. Learning `Git` is beyond the scope of this guide. We assume you already know basic knowledge of `Git` and how to download ephMPS using `Git`:
+    ```
+    git clone https://github.com/jjren/ephMPS.git
+    ```
+After cloning the project, please switch to `wtli-develop` branch which is the currently active branch:
     ```
     git checkout wtli-develop
     ```
