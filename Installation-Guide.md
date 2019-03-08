@@ -38,16 +38,16 @@ There are various ways to prepare a Python environment for ephMPS. Here we recom
 ### Why you need Anaconda when you already have Python
 Anaconda manages *environments*. If you use Python frequently enough, one day you'll face problems similar to this: project A runs on Python 3.5 but not Python 3.6, project B runs only on Python 3.6, how could I develop project A and project B on the same machine? Anaconda can help you solve these problems with ease.
 
-Another common issue about python is that its environment screws up quite frequently. You may accidentally install multiple versions of the same package or delete some critical packages and then you'll get a strange error importing the package you want. Find out what went wrong can take hours and you just wish you can reinstall Python. Anaconda can help you reinstall Python clean and easy with 2-3 commands.
+Another common issue about Python is that its environment screws up quite frequently. You may accidentally install multiple versions of the same package or delete some critical packages and then you'll get a strange error importing the package you want. Find out what went wrong can take hours and you just wish you can reinstall Python. Anaconda can help you reinstall Python clean and easy with 2-3 commands.
 
 Anaconda has lots of other cool features, you'll learn more while you're using it.
 
 If you find the installation of Anaconda annoying and you already have Python 3.6, in theory, you can skip the installation and use your Python directly.
 
 ### Install Anaconda
-You can skip this step if you already have access to Anaconda. For Linux users, don't worry if you don't have the root privilege -- installing Anaconda doesn't require root.
+You can skip this step if you already have access to Anaconda (which means you can use `conda` command in your command line). For Linux users, don't worry if you don't have the root privilege -- installing Anaconda doesn't require root.
 
-A reminder to dirac2 users: both Anaconda2 and Anaconda3 have been installed on the cluster. Try `module load anaconda/3`.
+> A reminder to dirac2 users: both Anaconda2 and Anaconda3 have been installed on the cluster. Try `module load anaconda/3`.
 
 For students in Tsinghua, Anaconda can be downloaded from *[tuna](https://tuna.tsinghua.edu.cn/)* free of network charge. You can simply think of *tuna* as a cloud disk inside Tsinghua.
 
@@ -57,10 +57,12 @@ For students outside Tsinghua, please download Anaconda [here](https://www.anaco
 
 For Linux users, use `bash` to run the installation script.
 
-After you have installed Anaconda, you can test your installation using `conda` command. Anaconda has a graphic user interface for MacOSX and Windows, however we recommend using a command line interface. If your command line can't find `conda`, please try to locate where `conda` is installed and add `conda` (`conda.exe` for windows) to your system environment `PATH`.
+After you have installed Anaconda, you can test your installation using `conda` command. Anaconda has a graphic user interface for MacOSX and Windows, however we recommend using a command line interface. If your command line can't find `conda`, please try to locate where `conda` is installed and add `conda` (`conda.exe` for Windows) to your system environment `PATH`.
 
 ### Create an environment
-The next step is to create a Python environment for ephMPS using Anaconda. For students inside Tsinghua, *tuna* can be used to speed up preparing the environment by providing maximum download speed (and again saves network charge). See [this page](https://mirrors.tuna.tsinghua.edu.cn/help/anaconda/) for the official document. In short, use the following command:
+If you have installed Anaconda you should now be able to use Python in your command line. This Python is shipped with Anaconda and we recommend **not** using it for any particular Python project. The best practice is to create an environment for every project so that they don't mess up. So in this step we're going to create a Python environment for ephMPS using Anaconda.
+
+For students inside Tsinghua, *tuna* can be used to speed up preparing the environment by providing maximum download speed (and again saves network charge). See [this page](https://mirrors.tuna.tsinghua.edu.cn/help/anaconda/) for the official document. In short, use the following command:
 ```
 conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free/
 conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/
@@ -72,7 +74,7 @@ Then, let's create a Python environment for ephMPS. Two things must be taken int
 * Python version. **Python version higher than Python 3.5 is required for ephMPS**. We recommend using Python 3.6 as it is more stable than Python 3.7.
 * Name of the environment. Choose anything you like. **In this guide we are going to use `ephMPS` as it is the name of the project**.
 
-With Python version and name of the environment determined, create the environment using the following command
+With Python version and name of the environment determined, create the environment using the following command (Note the environment name `ephMPS`)
 ```
 conda create -n ephMPS python=3.6 -y
 ```
