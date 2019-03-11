@@ -23,7 +23,7 @@
 
 
 # Overview
-This is a step by step guide on how to prepare an environment for ephMPS from scratch. Although the name of this guide is "installation guide", we actually don't "install" ephMPS. What we achieve in this guide is to put source files of ephMPS in your computer and prepare a Python environment that can run it.
+This is a step by step guide on how to prepare an environment for ephMPS from scratch. Although the name of this guide is "installation guide", we actually won't "install" ephMPS as a standalone package that can be imported anywhere. What we achieve in this guide is to put source files of ephMPS in your computer and prepare a Python environment that can run it.
 
 ephMPS runs on both CPU and GPU. It is recommended to install CPU-only version first, then GPU support (if possible).
 
@@ -42,7 +42,7 @@ Another common issue about Python is that its environment screws up quite freque
 
 Anaconda has lots of other cool features, you'll learn more while you're using it.
 
-If you find the installation of Anaconda annoying and you already have Python 3.6, in theory, you can skip the installation and use your Python directly.
+If you find the installation of Anaconda annoying and you already have Python 3.6, in theory, you can skip the installation and use your Python directly. But if something went wrong and your Python couldn't work anymore, you'll probably feel that using Anaconda is a good idea.
 
 ### Install Anaconda
 You can skip this step if you already have access to Anaconda (which means you can use `conda` command in your command line). For Linux users, don't worry if you don't have the root privilege -- installing Anaconda doesn't require root.
@@ -60,9 +60,9 @@ For Linux users, use `bash` to run the installation script.
 After you have installed Anaconda, you can test your installation using `conda` command. Anaconda has a graphic user interface for MacOSX and Windows, however we recommend using a command line interface. If your command line can't find `conda`, please try to locate where `conda` is installed and add `conda` (`conda.exe` for Windows) to your system environment `PATH`.
 
 ### Create an environment
-If you have installed Anaconda you should now be able to use Python in your command line. This Python is shipped with Anaconda and we recommend **not** using it for any particular Python project. The best practice is to create an environment for every project so that they don't mess up. So in this step we're going to create a Python environment for ephMPS using Anaconda.
+If you have installed Anaconda you should now be able to use Python in your command line. This Python is shipped with Anaconda and we recommend **not** using it for any particular Python project. The best practice is to create an environment for every project so that they don't mess up. In this step, we're going to create a Python environment for ephMPS using Anaconda.
 
-For students inside Tsinghua, *tuna* can be used to speed up preparing the environment by providing maximum download speed (and again saves network charge). See [this page](https://mirrors.tuna.tsinghua.edu.cn/help/anaconda/) for the official document. In short, use the following command:
+Students inside Tsinghua can use *tuna* to speed up preparing the environment by providing maximum download speed (and again saves network charge). See [this page](https://mirrors.tuna.tsinghua.edu.cn/help/anaconda/) for the official document. In short, use the following command:
 ```
 conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free/
 conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/
@@ -73,6 +73,8 @@ to let Anaconda know it can download resources it needs from *tuna*.
 Then, let's create a Python environment for ephMPS. Two things must be taken into consideration while creating a Python environment:
 * Python version. **Python version higher than Python 3.5 is required for ephMPS**. We recommend using Python 3.6 as it is more stable than Python 3.7.
 * Name of the environment. Choose anything you like. **In this guide we are going to use `ephMPS` as it is the name of the project**.
+
+> ephMPS uses *type annotation* like `a: int = 3` or `b: float = 3.0` which helps to make code clearer but requires Python 3.6 or higher. For more info about *type annotation*, see the [typing module](https://docs.python.org/3/library/typing.html) or [PEP484](https://www.python.org/dev/peps/pep-0484/).
 
 With Python version and name of the environment determined, create the environment using the following command (Note the environment name `ephMPS`)
 ```
@@ -178,4 +180,4 @@ During the test, you can monitor the GPU usage by `nvidia-smi` or `nvtop`. Moder
 If the test is using GPU and passed, congrats! You can now enjoy 10x performance boost on reasonable ephMPS calculations.
 
 # Further readings
-To be updated.
+Currently we don't have detailed documentation on how to use the code and the best way to learn how the code works is by reading source code.
