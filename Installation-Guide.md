@@ -72,9 +72,8 @@ to let Anaconda know it can download resources it needs from *tuna*.
 
 Then, let's create a Python environment for ephMPS. Two things must be taken into consideration while creating a Python environment:
 * Python version. **Python version higher than Python 3.5 is required for ephMPS**. We recommend using Python 3.6 as it is more stable than Python 3.7.
+    > ephMPS uses *type annotation* like `a: int = 3` or `b: float = 3.0` which helps to make code clearer but requires Python 3.6 or higher. For more info about *type annotation*, see the [typing module](https://docs.python.org/3/library/typing.html) or [PEP484](https://www.python.org/dev/peps/pep-0484/).
 * Name of the environment. Choose anything you like. **In this guide we are going to use `ephMPS` as it is the name of the project**.
-
-> ephMPS uses *type annotation* like `a: int = 3` or `b: float = 3.0` which helps to make code clearer but requires Python 3.6 or higher. For more info about *type annotation*, see the [typing module](https://docs.python.org/3/library/typing.html) or [PEP484](https://www.python.org/dev/peps/pep-0484/).
 
 With Python version and name of the environment determined, create the environment using the following command (Note the environment name `ephMPS`)
 ```
