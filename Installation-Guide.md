@@ -7,7 +7,7 @@
     + [Create an environment](#create-an-environment)
   * [Download ephMPS and run tests](#download-ephmps-and-run-tests)
     + [Download ephMPS](#download-ephmps)
-    + [Install Python packages](#install-python-packages)
+    + [Install dependencies](#install-dependencies)
     + [Run tests](#run-tests)
 - [GPU-support](#gpu-support)
   * [Overview](#overview-1)
@@ -17,7 +17,6 @@
     + [Verify cupy](#verify-cupy)
   * [Run tests](#run-tests-1)
 - [Further readings](#further-readings)
-
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
@@ -176,7 +175,7 @@ and wait.
 
 During the test, you can monitor the GPU usage by `nvidia-smi` or `nvtop`. Moderate GPU usage is expected. If GPU usage is zero, probably ephMPS still runs on CPU. Make sure the python interpreter running the tests can import `cupy`.
 
-If the test is using GPU and passed, congrats! You can now enjoy 10x performance boost on reasonable ephMPS calculations.
+If the test is using GPU and passed, congrats! You can now enjoy 10x performance boost on some of the ephMPS calculations.
 
 # Further readings
-Currently we don't have detailed documentation on how to use the code and the best way to learn how the code works is by reading source code.
+Currently we don't have detailed documentation on how to use the code and the best way to learn how the code works is by reading the source code.
