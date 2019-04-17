@@ -184,4 +184,5 @@ If the test is using GPU and passed, congrats! You can now enjoy 10x performance
 
 # Further readings
 Currently, we don't have detailed documentation on how to use the code and the best way to learn how the code works is by reading the source code.
-ephMPS is still under heavy development. API changes come without any prior deprecation.
+
+Note: **ephMPS is still under heavy development. API changes come without any prior deprecation.**
