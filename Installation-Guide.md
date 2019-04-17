@@ -62,6 +62,9 @@ After you have installed Anaconda, you can test your installation using `conda` 
 If you have installed Anaconda you should now be able to use Python in your command line. This Python is shipped with Anaconda and we recommend **not** using it for any particular Python project. The best practice is to create an environment for every project so that they don't mess up. In this step, we're going to create a Python environment for ephMPS using Anaconda.
 
 Students inside Tsinghua can use *tuna* to speed up preparing the environment by providing maximum download speed (and again saves network charge). See [this page](https://mirrors.tuna.tsinghua.edu.cn/help/anaconda/) for the official document. In short, use the following command:
+
+> According to the [news](https://mirrors.tuna.tsinghua.edu.cn/news/close-anaconda-service/) Anaconda mirror inside Tsinghua will be unavailable after 20190516 due to license issue. 
+
 ```
 conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free/
 conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/
@@ -122,6 +125,8 @@ This tool will collect tests in ephMPS and run them. The tests should run for 10
 
 After the tests finished, you may see lots of warnings which don't really matter. As long as there're no errors, your "installation" of ephMPS is successful.
 
+> Although the tests can help you understand how the code works, it is not recommended to start your scientific project by modifying the tests because they are designed for testing and not scientific research. IMHO you should firstly read the (test) code and grasp some basic idea on what happens then write some programs using modules in `ephMPS.mps` rather than `ephMPS.spectra` or `ephMPS.transport`. Only use the tests directly when you completely understand each line of the test code.
+
 # GPU-support
 ## Overview
 If you already have a CPU-only version working, add GPU-support to ephMPS is not complex. You don't have to reinstall anything, you just have to install a new package called [`cupy`](https://github.com/cupy/cupy), which is like a `NumPy` for GPU, and then ephMPS can run with GPU backend.
@@ -178,4 +183,5 @@ During the test, you can monitor the GPU usage by `nvidia-smi` or `nvtop`. Moder
 If the test is using GPU and passed, congrats! You can now enjoy 10x performance boost on some of the ephMPS calculations.
 
 # Further readings
-Currently we don't have detailed documentation on how to use the code and the best way to learn how the code works is by reading the source code.
+Currently, we don't have detailed documentation on how to use the code and the best way to learn how the code works is by reading the source code.
+ephMPS is still under heavy development. API changes come without any prior deprecation.
