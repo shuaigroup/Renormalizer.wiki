@@ -59,20 +59,9 @@ For Linux users, use `bash` to run the installation script.
 After you have installed Anaconda, you can test your installation using `conda` command. Anaconda has a graphic user interface for MacOSX and Windows, however we recommend using a command line interface. If your command line can't find `conda`, please try to locate where `conda` is installed and add `conda` (`conda.exe` for Windows) to your system environment `PATH`.
 
 ### Create an environment
-If you have installed Anaconda you should now be able to use Python in your command line. This Python is shipped with Anaconda and we recommend **not** using it for any particular Python project. The best practice is to create an environment for every project so that they don't mess up. In this step, we're going to create a Python environment for ephMPS using Anaconda.
+If you have installed Anaconda you should now be able to use Python in your command line. This Python is shipped with Anaconda and we recommend **not** using it for any particular Python project. The best practice is to create an environment for every project so that they don't mess up. 
 
-Students inside Tsinghua can use *tuna* to speed up preparing the environment by providing maximum download speed (and again saves network charge). See [this page](https://mirrors.tuna.tsinghua.edu.cn/help/anaconda/) for the official document. In short, use the following command:
-
-> According to the [news](https://mirrors.tuna.tsinghua.edu.cn/news/close-anaconda-service/) Anaconda mirror inside Tsinghua will be unavailable after 20190516 due to license issue. 
-
-```
-conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free/
-conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/
-conda config --set show_channel_urls yes
-```
-to let Anaconda know it can download resources it needs from *tuna*.
-
-Then, let's create a Python environment for ephMPS. Two things must be taken into consideration while creating a Python environment:
+In this step, we're going to create a Python environment for ephMPS using Anaconda. Two things must be taken into consideration while creating a Python environment:
 * Python version. **Python version higher than Python 3.5 is required for ephMPS**. We recommend using Python 3.6 as it is more stable than Python 3.7.
     > ephMPS uses *type annotation* like `a: int = 3` or `b: float = 3.0` which helps to make code clearer but requires Python 3.6 or higher. For more info about *type annotation*, see the [typing module](https://docs.python.org/3/library/typing.html) or [PEP484](https://www.python.org/dev/peps/pep-0484/).
 * Name of the environment. Choose anything you like. **In this guide we are going to use `ephMPS` as it is the name of the project**.
@@ -103,7 +92,7 @@ To verify the environment is activated, use `Python --version` to ensure that yo
     ```
 * If you simply wish to try out ephMPS, you can [download](https://github.com/jjren/ephMPS/archive/wtli-develop.zip) the source files directly.
 ### Install dependencies
-ephMPS relies on lots of other Python packages to run. We recommend using `pip` to install these packages. Again, for students in Tsinghua, *tuna* makes life easier. According to the [official document](https://mirrors.tuna.tsinghua.edu.cn/help/pypi/), we only need to do:
+ephMPS relies on lots of other Python packages to run. We recommend using `pip` to install these packages. For students in Tsinghua, *tuna* makes life easier by providing the fastest download speed. According to the [official document](https://mirrors.tuna.tsinghua.edu.cn/help/pypi/), we only need to do:
 ```
 pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
 ```
@@ -116,16 +105,20 @@ Now, to install the required packages:
     ```
     pip install -r requirements.txt
     ```
+4. install `qutip` (which depends on the dependencies) with:
+    ```
+    pip install qutip==4.3.1
+    ```
 ### Run tests
-To run tests, simply use the `pytest` command (which is installed in the previous step) in your ephMPS source code directory:
+To run tests, simply use the `pytest` command installed in the previous step in your ephMPS source code directory:
 ```
 pytest
 ```
-This tool will collect tests in ephMPS and run them. The tests should run for 10-20 minutes depending on the computational power of your platform.
+This tool will collect tests in ephMPS and run them. The tests should run for 20-30 minutes depending on the computational power of your platform.
 
 After the tests finished, you may see lots of warnings which don't really matter. As long as there're no errors, your "installation" of ephMPS is successful.
 
-> Although the tests can help you understand how the code works, it is not recommended to start your scientific project by modifying the tests because they are designed for testing and not scientific research. IMHO you should firstly read the (test) code and grasp some basic idea on what happens then write some programs using modules in `ephMPS.mps` rather than `ephMPS.spectra` or `ephMPS.transport`. Only use the tests directly when you completely understand each line of the test code.
+> Although the tests can help you understand how the code works, it is not recommended to start your scientific project by modifying the tests because they are designed for testing and not scientific research. You can firstly read the (test) code and grasp some basic idea on what happens, then write programs using modules in `ephMPS.mps` rather than `ephMPS.spectra` or `ephMPS.transport`. Only use the tests directly when you completely understand each line of the test code.
 
 # GPU-support
 ## Overview
