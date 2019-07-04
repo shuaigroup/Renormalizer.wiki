@@ -9,6 +9,7 @@
 * Control bond dimension by ``procedure`` to accelerate computation at early states and achieve high accuracy in the end.
 * TDH hybrid optimization configs
 * use ``OptmizeConfig`` to control the behavior
+* **No convergence on the optimization is guaranteed** and the user should check the outcome before using it
 ## Evolution Configs
 * Support P&C, TDVP_MU, TDVP_PS as evolution method.
 * All schemes could be adaptive
