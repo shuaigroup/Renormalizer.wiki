@@ -1,0 +1,16 @@
+## Compression Features
+* Compression with SVD
+* Bond dimension determined by fixed value or SVD threshold or a mixed approach
+* For fixed value, uniform distribution and Gaussian distribution are supported
+* use ``CompressConfig`` to control the behavior
+## Optimization Features
+* One-site or two-site optimization
+* Mix sub-optimal states by ``procedure`` to avoid local minimum
+* Control bond dimension by ``procedure`` to accelerate computation at early states and achieve high accuracy in the end.
+* TDH hybrid optimization configs
+* use ``OptmizeConfig`` to control the behavior
+## Evolution Configs
+* Support P&C, TDVP_MU, TDVP_PS as evolution method.
+* All schemes could be adaptive
+* TDVP_PS support Krylov subspace method
+* use ``EvolveConfig`` to control the behavior
