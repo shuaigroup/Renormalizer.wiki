@@ -10,8 +10,16 @@
 * TDH hybrid optimization configs
 * use ``OptmizeConfig`` to control the behavior
 * **No convergence on the optimization is guaranteed** and the user should check the outcome before using it
-## Evolution Configs
+## Evolution Features
 * Support P&C, TDVP_MU, TDVP_PS as evolution method.
 * All schemes could be adaptive
 * TDVP_PS support Krylov subspace method
 * use ``EvolveConfig`` to control the behavior
+
+## Parallelism
+We set environment variables to limit NumPy cpu usage when ephMPS is imported because the parallel efficiency is poor.
+```
+for env in ["MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS", "OMP_NUM_THREADS"]:
+    os.environ[env] = "1"
+    del env
+```
