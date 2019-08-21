@@ -1,4 +1,8 @@
-You can hardly use `Git` effectively if you don't have any idea how it works. There are several ways for you to learn:
+The protocol for development is very similar in all `Git` projects. 
+For reference, you can check out the [development guide of NumPy](https://docs.scipy.org/doc/numpy/dev/).
+
+# Development Process
+You can hardly use `Git` effectively if you have no idea how it works. There are several ways to learn:
 - Read the first 3 chapters of the [*Pro Git* book](https://git-scm.com/book/en/v2).
 - Read all of [Git tutorial by Xuefeng Liao](https://www.liaoxuefeng.com/wiki/896043488029600) which is in Chinese.
 
@@ -6,10 +10,11 @@ You can hardly use `Git` effectively if you don't have any idea how it works. Th
 
 Now I assume you know how to use `Git`.
 
+Let's start with the first and most important rule:
 
-The protocol for development is very similar in all `Git` projects. Let's start with the first rule:
 ### **DO NOT PUSH TO THE MASTER BRANCH**.
 
+Actually, we've protected the master branch so that you can't push to it.
 For a large project, this rule must be followed even for the owner of the project.
 
 If nobody is allowed to push to the master branch, how is it possible to develop the code in the branch?
@@ -22,10 +27,29 @@ This can be done in a single command assuming you wish to name the new branch `d
 git checkout -b develop
 ```
 Now you can make any modifications you like and commit them to your branch.
-**After** you have committed all you what, you can merge all changes to the master using the following procedure.
+**After** you have **committed** all you want, you can merge all changes to the master using the following procedure.
 
 1. Push your local branch to the `GitHub` server:
     ```
     git push origin develop
     ```
-2. Create a *Pull Request (PR)* for your branch. This is done in the `GitHub` web pages. Near the button to choose the currently shown branches you can find another button called `New pull request`.
+2. Create a *Pull Request (PR)* for your branch. This is done in the `GitHub` web pages. Near the button to choose the currently shown branches you can find another button called `New pull request`. Write helpful information when creating
+the PR.
+3. Check the status of the tests. These tests must all pass.
+4. If anything went wrong with the tests or you want to further modify your codes, don't worry - it's not a big deal. 
+You can continue your local development as usual and push them to your remote branch, after that, your PR will be automatically updated and all tests will be run again.
+5. Wait for a reviewer to review and approve your code. Usually, this will happen after you've introduced your code in the code session of the group meeting. Then the reviewer will merge your code for you if he's OK with your implementation.
+
+Now you can do anything you want with your branch. Delete them, rename them, commit new codes, anything you like.
+It's not related to the master branch anymore. 
+You can continue your development on your branch and submit another PR after a while, 
+or you can start a new branch.
+
+# Stylistic Guidelines
+The style of the code (naming conventions, etc) follows [PEP 8](https://www.python.org/dev/peps/pep-0008/)
+and you can find an explanation with better readability [here](https://pep8.org/). Some most important things:
+- Use 4 spaces, not tab, for indentation. 
+- Function names and variables should be lowercase, with words separated by underscores as necessary.
+- Class names should normally use the CapWords convention.
+
+Automatic style checking is enabled in common IDEs such as PyCharm and there are [plugins for vim](https://github.com/nvie/vim-flake8). You can also format your code with [`Black`](https://github.com/psf/black).
