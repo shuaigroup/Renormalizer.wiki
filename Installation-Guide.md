@@ -5,8 +5,8 @@
     + [Why you need Anaconda when you already have Python](#why-you-need-anaconda-when-you-already-have-python)
     + [Install Anaconda](#install-anaconda)
     + [Create an environment](#create-an-environment)
-  * [Download ephMPS and run tests](#download-ephmps-and-run-tests)
-    + [Download ephMPS](#download-ephmps)
+  * [Download Renormalizer and run tests](#download-ephmps-and-run-tests)
+    + [Download Renormalizer](#download-ephmps)
     + [Install dependencies](#install-dependencies)
     + [Run tests](#run-tests)
 - [GPU-support](#gpu-support)
@@ -22,9 +22,9 @@
 
 
 # Overview
-This is a step by step guide on how to prepare an environment for ephMPS from scratch. Although the name of this guide is "installation guide", we actually won't "install" ephMPS as a standalone package that can be imported anywhere. What we achieve in this guide is to put source files of ephMPS in your computer and prepare a Python environment that can run it.
+This is a step by step guide on how to prepare an environment for Renormalizer from scratch. Although the name of this guide is "installation guide", we actually won't "install" Renormalizer as a standalone package that can be imported anywhere. What we achieve in this guide is to put source files of Renormalizer in your computer and prepare a Python environment that can run it.
 
-ephMPS runs on both CPU and GPU. It is recommended to install CPU-only version first, then GPU support (if possible).
+Renormalizer runs on both CPU and GPU. It is recommended to install CPU-only version first, then GPU support (if possible).
 
 The CPU-only version runs on Windows/MacOSX/Linux, whereas the GPU support is only tested on Linux. 
 
@@ -33,7 +33,7 @@ As operations on MacOSX are similar to those on Linux, from now on we'll only ta
 # CPU-only version installation
 
 ## Python environment
-There are various ways to prepare a Python environment for ephMPS. Here we recommend using Anaconda (both 2 or 3 are ok) as a package and environment manager.
+There are various ways to prepare a Python environment for Renormalizer. Here we recommend using Anaconda (both 2 or 3 are ok) as a package and environment manager.
 ### Why you need Anaconda when you already have Python
 Anaconda manages *environments*. If you use Python frequently enough, one day you'll face problems similar to this: project A runs on Python 3.5 but not Python 3.6, project B runs only on Python 3.6, how could I develop project A and project B on the same machine? Anaconda can help you solve these problems with ease.
 
@@ -56,50 +56,54 @@ For students outside Tsinghua, please download Anaconda [here](https://www.anaco
 
 For Linux users, use `bash` to run the installation script.
 
-After you have installed Anaconda, you can test your installation using `conda` command. Anaconda has a graphic user interface for MacOSX and Windows, however we recommend using a command line interface. If your command line can't find `conda`, please try to locate where `conda` is installed and add `conda` (`conda.exe` for Windows) to your system environment `PATH`.
+After you have installed Anaconda, you can test your installation using `conda` command. Anaconda has a graphic user interface for MacOSX and Windows, however we recommend using a command-line interface. If your command line can't find `conda`, please try to locate where `conda` is installed and add `conda` (`conda.exe` for Windows) to your system environment `PATH`, or you can use `conda prompt` if it is installed.
 
 ### Create an environment
 If you have installed Anaconda you should now be able to use Python in your command line. This Python is shipped with Anaconda and we recommend **not** using it for any particular Python project. The best practice is to create an environment for every project so that they don't mess up. 
 
-In this step, we're going to create a Python environment for ephMPS using Anaconda. Two things must be taken into consideration while creating a Python environment:
-* Python version. **Python version higher than Python 3.5 is required for ephMPS**. We recommend using Python 3.6 as it is more stable than Python 3.7.
-    > ephMPS uses *type annotation* like `a: int = 3` or `b: float = 3.0` which helps to make code clearer but requires Python 3.6 or higher. For more info about *type annotation*, see the [typing module](https://docs.python.org/3/library/typing.html) or [PEP484](https://www.python.org/dev/peps/pep-0484/).
-* Name of the environment. Choose anything you like. **In this guide we are going to use `ephMPS` as it is the name of the project**.
+Students inside Tsinghua can use *tuna* to speed up preparing the environment by providing maximum download speed (and again saves network charge). See [this page](https://mirrors.tuna.tsinghua.edu.cn/help/anaconda/) for the official document. In short, use the following command:
+``` 
+conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/free/    
+conda config --add channels https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main/    
+conda config --set show_channel_urls yes    
+``` 
+to let Anaconda know it can download resources it needs from *tuna*.
 
-With Python version and name of the environment determined, create the environment using the following command (Note the environment name `ephMPS`)
+In this step, we're going to create a Python environment for Renormalizer using Anaconda. Two things must be taken into consideration while creating a Python environment:
+* Python version. **Python version higher than Python 3.5 is required for Renormalizer**. We recommend using Python 3.6 as it is more stable than Python 3.7.
+    > Renormalizer uses *type annotation* like `a: int = 3` or `b: float = 3.0` which helps to make code clearer but requires Python 3.6 or higher. For more info about *type annotation*, see the [typing module](https://docs.python.org/3/library/typing.html) or [PEP484](https://www.python.org/dev/peps/pep-0484/).
+* Name of the environment. Choose anything you like. **In this guide we are going to use `Renormalizer` as it is the name of the project**.
+
+With Python version and name of the environment determined, create the environment using the following command (Note the environment name `Renormalizer`)
 ```
-conda create -n ephMPS python=3.6 -y
+conda create -n Renormalizer python=3.6 -y
 ```
-This might take 1 to 20 minutes depending on network conditions. After the process finished, you'll have a Python environment named `ephMPS` managed by Anaconda.
+This might take 1 to 20 minutes depending on network conditions. After the process finished, you'll have a Python environment named `Renormalizer` managed by Anaconda.
 
 To use this environment:
-* For Linux users, use `source activate ephMPS`
-* For Windows users, use `activate ephMPS`
+* For Linux users, use `source activate Renormalizer`
+* For Windows users, use `activate Renormalizer`
 
 You may notice that the name of your environment is added to your command line interface. 
 
-To verify the environment is activated, use `Python --version` to ensure that you're using Python 3.6. You can also use `which python` (for Linux) or `where python` (for Windows) to see where your Python program locates. It should locate under a directory like `~/anaconda/envs/ephMPS/bin/` (Note the environment name `ephMPS` in the path).
+To verify the environment is activated, use `Python --version` to ensure that you're using Python 3.6. You can also use `which python` (for Linux) or `where python` (for Windows) to see where your Python program locates. It should locate under a directory like `~/anaconda/envs/Renormalizer/bin/` (Note the environment name `Renormalizer` in the path).
 
-## Download ephMPS and run tests
-### Download ephMPS
-* If you wish to develop ephMPS, `Git` is a necessary tool. Learning `Git` is beyond the scope of this guide. We assume you already know basic knowledge of `Git` and how to download ephMPS using `Git`:
+## Download Renormalizer and run tests
+### Download Renormalizer
+* If you wish to develop Renormalizer, `Git` is a necessary tool. Learning `Git` is beyond the scope of this guide. We assume you already know some basic knowledge of `Git` and how to download Renormalizer using `Git`:
     ```
-    git clone https://github.com/jjren/ephMPS.git
+    git clone https://github.com/jjren/Renormalizer.git
     ```
-    After cloning the project, please switch to `wtli-develop` branch which is the currently active branch:
-    ```
-    git checkout wtli-develop
-    ```
-* If you simply wish to try out ephMPS, you can [download](https://github.com/jjren/ephMPS/archive/wtli-develop.zip) the source files directly.
+* If you simply wish to try out Renormalizer, you can [download](https://github.com/jjren/Renormalizer/archive/master.zip) the source files directly.
 ### Install dependencies
-ephMPS relies on lots of other Python packages to run. We recommend using `pip` to install these packages. For students in Tsinghua, *tuna* makes life easier by providing the fastest download speed. According to the [official document](https://mirrors.tuna.tsinghua.edu.cn/help/pypi/), we only need to do:
+Renormalizer relies on lots of other Python packages to run. We recommend using `pip` to install these packages. For students in Tsinghua, *tuna* makes life easier by providing the fastest download speed. According to the [official document](https://mirrors.tuna.tsinghua.edu.cn/help/pypi/), we only need to do:
 ```
 pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
 ```
 to let `pip` download from *tuna*. 
 
 Now, to install the required packages:
-1. Enter the `ephMPS` directory. You should be able to find a `requirements.txt` file.
+1. Enter the `Renormalizer` directory. You should be able to find a `requirements.txt` file.
 2. Double check again you're using the correct Python environment
 3. install dependencies with:
     ```
@@ -110,25 +114,23 @@ Now, to install the required packages:
     pip install qutip==4.3.1
     ```
 ### Run tests
-To run tests, simply use the `pytest` command installed in the previous step in your ephMPS source code directory:
+To run tests, simply use the `pytest` command installed in the previous step in your Renormalizer source code directory:
 ```
 pytest
 ```
-This tool will collect tests in ephMPS and run them. The tests should run for 20-30 minutes depending on the computational power of your platform.
+This tool will collect tests in Renormalizer and run them. The tests should run for 20-30 minutes depending on the computational power of your platform.
 
-After the tests finished, you may see lots of warnings which don't really matter. As long as there're no errors, your "installation" of ephMPS is successful.
-
-> Although the tests can help you understand how the code works, it is not recommended to start your scientific project by modifying the tests because they are designed for testing and not scientific research. You can firstly read the (test) code and grasp some basic idea on what happens, then write programs using modules in `ephMPS.mps` rather than `ephMPS.spectra` or `ephMPS.transport`. Only use the tests directly when you completely understand each line of the test code.
+> Although the tests can help you understand how the code works, it is not recommended to start your scientific project by modifying the tests because they are designed for testing and not scientific research. You can firstly read the (test) code and grasp some basic idea on what happens, then write programs using modules in `Renormalizer.mps` rather than `Renormalizer.spectra` or `Renormalizer.transport`. Only use the tests directly when you completely understand each line of the test code.
 
 # GPU-support
 ## Overview
-If you already have a CPU-only version working, add GPU-support to ephMPS is not complex. You don't have to reinstall anything, you just have to install a new package called [`cupy`](https://github.com/cupy/cupy), which is like a `NumPy` for GPU, and then ephMPS can run with GPU backend.
+If you already have a CPU-only version working, add GPU-support to Renormalizer is not complex. You don't have to reinstall anything, you just have to install a new package called [`cupy`](https://github.com/cupy/cupy), which is similar to a `NumPy` for GPU, and then Renormalizer can run with GPU backend.
 
-If you currently don't have a CPU-only version, please follow [the steps](#cpu-only-version-installation) first. Of course, if you are confident enough and familiar with ephMPS, you can mix the two separate guides into one.
+If you currently don't have a CPU-only version, please follow [the steps](#cpu-only-version-installation) first. Of course, if you are familiar with Python and Renormalizer, you can mix the two separate guides into one.
 
 A few things to notice before we start:
 * GPU support is only tested under Linux. If you're using Windows or MacOS and something unexpected happens, there could be lots of reasons and fixing the issue might take a while (maybe forever). So we highly recommend a Linux environment for GPU-support.
-* Make sure you have a decent NVIDIA GPU. We have to install [CUDA](https://developer.nvidia.com/cuda-toolkit) for GPU support, but it doesn't support very old GPU, integrated GPU or AMD GPU.
+* Make sure you have a decent NVIDIA GPU. We have to install [CUDA](https://developer.nvidia.com/cuda-toolkit) for GPU support, but it doesn't support very old GPU, integrated GPU or AMD GPU. You can find the list of CUDA-supported GPU [here](https://www.geforce.com/hardware/technology/cuda/supported-gpus).
 ## Install CUDA
 Install CUDA following the [official document](https://docs.nvidia.com/cuda/cuda-quick-start-guide/index.html). All CUDA version later than 8.0 (included) should be OK. Use Google well if you met any trouble while following the steps in the document. **Be sure to verify your installation**.
 ### (Optional) Install nvtop
@@ -161,7 +163,7 @@ print(b.sum())
 ```
 Of course, you can run anything else to test the functions. If any error happens, usually it's because the CUDA environment is not correct. Please verify your CUDA installation again and make sure you haven't installed multiple versions of cupy. As a last resort, you can delete the whole Python environment and start over:
 ```
-conda env remove ephMPS
+conda env remove Renormalizer
 ``` 
 It won't take lots of time if you're using *tuna*.
 ## Run tests
@@ -171,13 +173,13 @@ pytest
 ``` 
 and wait. 
 
-During the test, you can monitor the GPU usage by `nvidia-smi` or `nvtop`. Moderate GPU usage is expected. If GPU usage is zero, probably ephMPS still runs on CPU. Make sure the python interpreter running the tests can import `cupy`.
+During the test, you can monitor the GPU usage by `nvidia-smi` or `nvtop`. Moderate GPU usage is expected. If GPU usage is zero, probably Renormalizer still runs on CPU. Make sure the python interpreter running the tests can import `cupy`.
 
-If the test is using GPU and passed, congrats! You can now enjoy 10x performance boost on some of the ephMPS calculations.
+If the test is using GPU and passed, congrats! You can now enjoy 10x performance boost on some of the Renormalizer calculations.
 
 # Further readings
 Currently, we don't have detailed documentation on how to use the code and the best way to learn how the code works is by reading the source code.
 
-Some notes on [how to run the code](https://github.com/jjren/ephMPS/wiki/How-to-use).
+Some notes on [how to run the code](https://github.com/jjren/Renormalizer/wiki/How-to-use).
 
-Note: **ephMPS is still under heavy development. API changes come without any prior deprecation.**
+Note: **Renormalizer is still under heavy development. API changes come without any prior deprecation.**
