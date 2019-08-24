@@ -45,10 +45,15 @@ A diagram for the relationship is shown below:
 
 ![Mps](https://user-images.githubusercontent.com/22628546/63631468-89a29280-c65a-11e9-923f-dd89f9324a4d.png)
 
-# The utilization of Quantum number
+# The `TdMpsJob` class
+The `TdMpsJob` class defined in `Renormalizer.utils.tdmps` serves as an infrastructure for all TD-DMRG calculations.
+Primarily it handles logging and output. A diagram for classes related to TdMps calculation is shown below (open in new tab for a clearer view):
 
-bla
+![TdMpsJob](https://user-images.githubusercontent.com/22628546/63632136-88299800-c663-11e9-9651-c653ee24dd00.png)
 
-# The defination of model
+The `TdMpsJob` class lies in the `utils` directory because it doesn't rely on `Mps` or `Mpo`. 
+The class only handles the dirty work and knows nothing about the calculation going on.
 
-poass
+# Other topics (external links)
+- The utilization of the quantum number
+- The definition of the model
