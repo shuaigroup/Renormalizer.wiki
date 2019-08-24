@@ -124,7 +124,7 @@ This tool will collect tests in Renormalizer and run them. The tests should run 
 
 # GPU-support
 ## Overview
-If you already have a CPU-only version working, add GPU-support to Renormalizer is not complex. You don't have to reinstall anything, you just have to install a new package called [`cupy`](https://github.com/cupy/cupy), which is similar to a `NumPy` for GPU, and then Renormalizer can run with GPU backend.
+If you already have a CPU-only version working, add GPU-support to Renormalizer is not complex. You don't have to reinstall anything, you simply need to install a new package called [`cupy`](https://github.com/cupy/cupy), which is similar to a `NumPy` for GPU, and then Renormalizer can run with GPU backend.
 
 If you currently don't have a CPU-only version, please follow [the steps](#cpu-only-version-installation) first. Of course, if you are familiar with Python and Renormalizer, you can mix the two separate guides into one.
 
@@ -133,6 +133,9 @@ A few things to notice before we start:
 * Make sure you have a decent NVIDIA GPU. We have to install [CUDA](https://developer.nvidia.com/cuda-toolkit) for GPU support, but it doesn't support very old GPU, integrated GPU or AMD GPU. You can find the list of CUDA-supported GPU [here](https://www.geforce.com/hardware/technology/cuda/supported-gpus).
 ## Install CUDA
 Install CUDA following the [official document](https://docs.nvidia.com/cuda/cuda-quick-start-guide/index.html). All CUDA version later than 8.0 (included) should be OK. Use Google well if you met any trouble while following the steps in the document. **Be sure to verify your installation**.
+
+> The computer cluster of our group has one node called `c91` equipped with 2 [V100](https://www.techpowerup.com/gpu-specs/tesla-v100-pcie-32-gb.c3184) GPU. CUDA has already been installed on the node and you can use the environment by `module` command.
+
 ### (Optional) Install nvtop
 [`nvtop`](https://github.com/Syllo/nvtop) is a handy tool to monitor GPU usage. The installation procedure can be quite formidable if you are not familiar with how to use Git and install software from source files. Feel free to skip this step.
 ## Install cupy
@@ -153,6 +156,9 @@ $ pip install cupy-cuda92
 (For CUDA 10.0)
 $ pip install cupy-cuda100
 ```
+
+> Sometimes you have to install a package without network connection (such as in `c91`). In such cases, you can download the required wheel file under network connection, copy the files to the node and then install with `pip`.
+
 ### Verify cupy
 Sometimes `cupy` can be successfully installed but actually not working. You can run a simple script to test if it's working or not:
 ```
