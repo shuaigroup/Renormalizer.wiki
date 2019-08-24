@@ -14,10 +14,10 @@ Let's start with the first and most important rule:
 
 ### **DO NOT PUSH TO THE MASTER BRANCH**.
 
-Actually, we've protected the master branch so that you can't push to it.
+Why? Keep on reading and you'll know. Actually, we've protected the master branch so that you can't push to it.
 For a large project, this rule must be followed even for the owner of the project.
 
-If nobody is allowed to push to the master branch, how is it possible to develop the code in the branch?
+If nobody is allowed to push to the master branch, how is it possible to develop the branch?
 The code in the master branch is updated by *merging* commits from other branches. 
 
 Suppose now you have just cloned the whole package and are in the master branch, 
@@ -27,7 +27,7 @@ This can be done in a single command assuming you wish to name the new branch `d
 git checkout -b develop
 ```
 Now you can make any modifications you like and commit them to your branch.
-**After** you have **committed** all you want, you can merge all changes to the master using the following procedure.
+**After** you have **committed** all you want, you can merge all changes to the master following the following procedure.
 
 1. Push your local branch to the `GitHub` server:
     ```
@@ -44,6 +44,8 @@ Now you can do anything you want with your branch. Delete them, rename them, com
 It's not related to the master branch anymore. 
 You can continue your development on your branch and submit another PR after a while, 
 or you can start a new branch.
+
+You can compare this approach with the directly-push-to-master way. Which one is more safe and easier to manage if there are lots of contributors?
 
 # Stylistic Guidelines
 The style of the code (naming conventions, etc) follows [PEP 8](https://www.python.org/dev/peps/pep-0008/)
