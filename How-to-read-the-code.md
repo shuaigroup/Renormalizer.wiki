@@ -1,0 +1,2 @@
+It's a pity but currently we have little specific documentations in the codes. 
+This is a gentle guide on the basic structure of the code which might be helpful if you find diving into the source overwhelming.
