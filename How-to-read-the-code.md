@@ -9,3 +9,12 @@ Renormalizer uses some advanced feature of Python. If you're not familiar with i
 - Decorators. [Primer on python decorators](https://realpython.com/primer-on-python-decorators/).
 
 The project also uses other fancy features such as f-string, which are relatively easy to understand by simple googling.
+
+# The `Matrix` class
+
+The `Matrix` class defined in `Renormalizer.mps.matrix` is one of the fundamental class in Renormalizer. You can think of it as a wrapper for NumPy array. 
+
+Why is this necessary? There are a couple of reasons and the most important one is that
+we want to use not only NumPy CPU array but also CuPy GPU array. 
+The device of the array we wish to use (including the float point precision) is defined in `Renoarmalizer.mps.backend`.
+Once they are set, every matrix created by `Matrix` will be in that device and float point precision.
