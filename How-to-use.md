@@ -17,7 +17,10 @@
 * use ``EvolveConfig`` to control the behavior
 
 ## Parallelism
-We set environment variables to limit NumPy cpu usage when ephMPS is imported because the parallel efficiency is poor.
+We set environment variables to limit NumPy cpu usage when Renormalizer is imported because the parallel efficiency is poor.
+Preliminary tests show that using 4 cores can hopefully double the speed, while devoting more resources has little benefit.
+
+Related code can be found in `Renormalizer/__init__.py`.
 ```
 for env in ["MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS", "OMP_NUM_THREADS"]:
     os.environ[env] = "1"
