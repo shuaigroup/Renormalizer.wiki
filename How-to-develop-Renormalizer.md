@@ -1,4 +1,4 @@
-The protocol for development is very similar in all `Git` projects. 
+The development protocol is very similar in all `Git` projects. 
 For reference, you can check out the [development guide of NumPy](https://docs.scipy.org/doc/numpy/dev/).
 
 # Development Process
@@ -45,7 +45,10 @@ It's not related to the master branch anymore.
 You can continue your development on your branch and submit another PR after a while, 
 or you can start a new branch.
 
-You can compare this approach with the directly-push-to-master way. Which one is more safe and easier to manage if there are lots of contributors?
+You can compare this approach with the directly-push-to-master way. Which one is more safe and easier to manage if there are lots of contributors? IMO, the benefits of all the fuss are:
+- The master branch is always stable. It is guaranteed that anyone at any time will get a working version of Renormalizer by cloning the master branch.
+- You're allowed to modify the history of your commits. The history of the master branch shall not be modified but you can do anything you like in your own branch. 
+- Changes in the code are dressed with contexts. In PRs there will be more explanations, discussions and cross-reference with other issues and PRs. This will help other people and your future self understand the code.
 
 # Stylistic Guidelines
 The style of the code (naming conventions, etc) follows [PEP 8](https://www.python.org/dev/peps/pep-0008/)
