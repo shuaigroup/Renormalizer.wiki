@@ -26,3 +26,9 @@ for env in ["MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS", "OMP_NUM_THREADS"]:
     os.environ[env] = "1"
     del env
 ```
+
+## Tips
+* use `-O` flag to enable optimizations (disable asserts) for Python can typically speed
+things up for 50% (time cost drops to 66%).
+* use float32/complex64 as backend (rather than float64/complex128) can speed things up for 50%. Although all test cases can pass
+in such configuration, care should be taken because the precision is significantly lower.
