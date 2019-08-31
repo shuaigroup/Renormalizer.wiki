@@ -44,13 +44,13 @@ The first is based on the thermal field dynamics and the second treats density m
 
 A diagram for the relationship is shown below:
 
-![Mps](https://user-images.githubusercontent.com/22628546/63631468-89a29280-c65a-11e9-923f-dd89f9324a4d.png)
+![Mps](https://user-images.githubusercontent.com/22628546/64058261-1b6e4a80-cbdb-11e9-9d55-84a3c108bdb9.png)
 
 # The `TdMpsJob` class
 The `TdMpsJob` class defined in `Renormalizer.utils.tdmps` serves as an infrastructure for all TD-DMRG calculations.
 Primarily it handles logging and output. A diagram for classes related to TdMps calculation is shown below (open in new tab for a clearer view):
 
-![TdMpsJob](https://user-images.githubusercontent.com/22628546/63632136-88299800-c663-11e9-9651-c653ee24dd00.png)
+![TdMpsJob](https://user-images.githubusercontent.com/22628546/64058293-5bcdc880-cbdb-11e9-88a7-50eebe62f574.png)
 
 The `TdMpsJob` class lies in the `utils` directory because it doesn't rely on `Mps` or `Mpo`. 
 The class only handles the dirty work and knows nothing about the calculation going on.
