@@ -58,3 +58,7 @@ and you can find an explanation with better readability [here](https://pep8.org/
 - Class names should normally use the CapWords convention.
 
 Automatic style checking is enabled in common IDEs such as PyCharm and there are [plugins for vim](https://github.com/nvie/vim-flake8). You can also format your code with [`Black`](https://github.com/psf/black).
+
+# Common Mistakes during Development
+A list of mistakes that the developers have made multiple times previously
+- Forget to convert from float datatype to complext datatype. Usually NumPy will issue a warning.
