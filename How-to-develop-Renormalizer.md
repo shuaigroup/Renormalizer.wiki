@@ -47,6 +47,7 @@ or you can start a new branch.
 
 You can compare this approach with the directly-push-to-master way. Which one is more safe and easier to manage if there are lots of contributors? IMO, the benefits of all the fuss are:
 - The master branch is always stable. It is guaranteed that anyone at any time will get a working version of Renormalizer by cloning the master branch.
+- The conflicts between different commits are mitigated. Suppose someone modified a lib function and commit to master before you, your commit might not work on the latest master branch although it might work on your local machine. This can be avoided With PR where the merged branch is also tested.
 - You're allowed to modify the history of your commits. The history of the master branch shall not be modified but you can do anything you like in your own branch. 
 - Changes in the code are dressed with contexts. In PRs there will be more explanations, discussions and cross-reference with other issues and PRs. This will help other people and your future self understand the code.
 
