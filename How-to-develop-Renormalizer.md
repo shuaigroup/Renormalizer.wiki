@@ -51,6 +51,8 @@ You can compare this approach with the directly-push-to-master way. Which one is
 - You're allowed to modify the history of your commits. The history of the master branch shall not be modified but you can do anything you like in your own branch. 
 - Changes in the code are dressed with contexts. In PRs there will be more explanations, discussions and cross-reference with other issues and PRs. This will help other people and your future self understand the code.
 
+There is a [blog post](https://liwt31.github.io/2019/09/01/nopush/) on why you shouldn't push to master.
+
 # Stylistic Guidelines
 The style of the code (naming conventions, etc) follows [PEP 8](https://www.python.org/dev/peps/pep-0008/)
 and you can find an explanation with better readability [here](https://pep8.org/). Some most important things:
@@ -62,4 +64,4 @@ Automatic style checking is enabled in common IDEs such as PyCharm and there are
 
 # Common Mistakes during Development
 A list of mistakes that the developers have made multiple times previously
-- Forget to convert from float datatype to complext datatype. Usually NumPy will issue a warning.
+- Forget to convert from float datatype to complex datatype. Usually NumPy will issue a warning.
