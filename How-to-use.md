@@ -17,6 +17,8 @@
 * TDVP_PS support Krylov subspace method
 * use ``EvolveConfig`` to control the behavior
 
+More details about the evolution schemes, please refer to [arXiv:1907.12044](https://arxiv.org/abs/1907.12044).
+
 ## Parallelism
 We set environment variables to limit NumPy cpu usage when Renormalizer is imported because the parallel efficiency is poor.
 Preliminary tests show that using 4 cores can hopefully double the speed, while devoting more resources has little benefit.
