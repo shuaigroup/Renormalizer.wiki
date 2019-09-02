@@ -27,8 +27,9 @@ This can be done in a single command assuming you wish to name the new branch `d
 git checkout -b develop
 ```
 Now you can make any modifications you like and commit them to your branch.
-**After** you have **committed** all you want, you can merge all changes to the master following the following procedure.
+**After** you have **committed** all you want, you can merge all changes to the master following the procedures below:
 
+1. Check if your genius branch is working by running `pytest` under the root directory.
 1. Push your local branch to the `GitHub` server:
     ```
     git push origin develop
