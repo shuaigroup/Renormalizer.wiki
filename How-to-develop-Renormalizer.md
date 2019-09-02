@@ -59,6 +59,12 @@ and you can find an explanation with better readability [here](https://pep8.org/
 - Use 4 spaces, not tab, for indentation. 
 - Function names and variables should be lowercase, with words separated by underscores as necessary.
 - Class names should normally use the CapWords convention.
+- Imports should be grouped in the following order:
+  1. Standard library imports.
+  2. Related third party imports.
+  3. Local application/library specific imports.
+
+  You should put a blank line between each group of imports.
 
 Automatic style checking is enabled in common IDEs such as PyCharm and there are [plugins for vim](https://github.com/nvie/vim-flake8). You can also format your code with [`Black`](https://github.com/psf/black).
 
