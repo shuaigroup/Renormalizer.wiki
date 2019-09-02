@@ -3,7 +3,8 @@
 * Bond dimension determined by fixed value or SVD threshold or a mixed approach
 * For fixed value, uniform distribution and Gaussian distribution are supported
 * use ``CompressConfig`` to control the behavior
-## Optimization Features
+## Ground State Optimization Features
+* Ground state or several lowest excited states
 * One-site or two-site optimization
 * Mix sub-optimal states by ``procedure`` to avoid local minimum
 * Control bond dimension by ``procedure`` to accelerate computation at early states and achieve high accuracy in the end.
