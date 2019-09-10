@@ -94,7 +94,7 @@ To verify the environment is activated, use `Python --version` to ensure that yo
     ```
     git clone https://github.com/shuaigroup/Renormalizer.git
     ```
-* If you simply wish to try out Renormalizer, you can [download](https://github.com/jjren/Renormalizer/archive/master.zip) the source files directly.
+* If you simply wish to try out Renormalizer, you can [download](https://github.com/shuaigroup/Renormalizer/archive/master.zip) the source files directly.
 ### Install dependencies
 Renormalizer relies on lots of other Python packages to run. We recommend using `pip` to install these packages. For students in Tsinghua, *tuna* makes life easier by providing the fastest download speed. According to the [official document](https://mirrors.tuna.tsinghua.edu.cn/help/pypi/), we only need to do:
 ```
@@ -186,6 +186,6 @@ If the test is using GPU and passed, congrats! You can now enjoy 10x performance
 # Further readings
 Currently, we don't have detailed documentation on how to use the code and the best way to learn how the code works is by reading the source code.
 
-Some notes on [how to run the code](https://github.com/jjren/Renormalizer/wiki/How-to-use).
+Some notes on [how to run the code](https://github.com/shuaigroup/Renormalizer/wiki/How-to-use).
 
 Note: **Renormalizer is still under heavy development. API changes come without any prior deprecation.**
