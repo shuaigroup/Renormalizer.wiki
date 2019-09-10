@@ -92,7 +92,7 @@ To verify the environment is activated, use `Python --version` to ensure that yo
 ### Download Renormalizer
 * If you wish to develop Renormalizer, `Git` is a necessary tool. Learning `Git` is beyond the scope of this guide. We assume you already know some basic knowledge of `Git` and how to download Renormalizer using `Git`:
     ```
-    git clone https://github.com/jjren/Renormalizer.git
+    git clone https://github.com/shuaigroup/Renormalizer.git
     ```
 * If you simply wish to try out Renormalizer, you can [download](https://github.com/jjren/Renormalizer/archive/master.zip) the source files directly.
 ### Install dependencies
