@@ -15,6 +15,8 @@
 * Support P&C, TDVP_MU, TDVP_PS as evolution method.
 * All schemes could be adaptive
 * TDVP_PS support Krylov subspace method
+* TDVP_MU_VMF: variable mean-field with RKF45 time integration
+(VMF could automatically determine the time step dt if the rtol/atol and the regularization parameters are given.)
 * use ``EvolveConfig`` to control the behavior
 
 More details about the evolution schemes, please refer to [arXiv:1907.12044](https://arxiv.org/abs/1907.12044).
