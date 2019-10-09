@@ -88,6 +88,8 @@ You may notice that the name of your environment is added to your command line i
 
 To verify the environment is activated, use `Python --version` to ensure that you're using Python 3.6. You can also use `which python` (for Linux) or `where python` (for Windows) to see where your Python program locates. It should locate under a directory like `~/anaconda/envs/Renormalizer/bin/` (Note the environment name `Renormalizer` in the path).
 
+For more information about conda environment, please see [this page](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html).
+
 ## Download Renormalizer and run tests
 ### Download Renormalizer
 * If you wish to develop Renormalizer, `Git` is a necessary tool. Learning `Git` is beyond the scope of this guide. We assume you already know some basic knowledge of `Git` and how to download Renormalizer using `Git`:
