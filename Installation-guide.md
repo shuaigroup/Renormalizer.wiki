@@ -22,7 +22,7 @@
 
 
 # Overview
-This is a step by step guide on how to prepare an environment for Renormalizer from scratch. Although the name of this guide is "installation guide", we actually won't "install" Renormalizer as a standalone package that can be imported anywhere. What we achieve in this guide is to put source files of Renormalizer in your computer and prepare a Python environment that can run it.
+This is a step by step guide on how to prepare an environment for Renormalizer from scratch. Although the name of this guide is "installation guide", we actually won't "install" Renormalizer as a standalone package that can be imported anywhere. What we achieve in this guide is to put source files of Renormalizer in your computer and prepare a Python environment that can run it. This is because Renormalizer is still under heavy development and it is considered to be a regular routine for you to modify the source code for debugging/development purposes.
 
 Renormalizer runs on both CPU and GPU. It is recommended to install CPU-only version first, then GPU support (if possible).
 
