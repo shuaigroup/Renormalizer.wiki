@@ -106,7 +106,7 @@ to let `pip` download from *tuna*.
 
 Now, to install the required packages:
 1. Enter the `Renormalizer` directory. You should be able to find a `requirements.txt` file.
-2. Double check again you're using the correct Python environment
+2. Double-check again you're using the correct Python environment
 3. install dependencies with:
     ```
     pip install -r requirements.txt
@@ -115,6 +115,7 @@ Now, to install the required packages:
     ```
     pip install qutip==4.3.1
     ```
+    If you have any difficuties installing `qutip`, you'll probably wish to follow the [official guide](http://qutip.org/docs/latest/installation.html) to install the package with `conda`.
 ### Run tests
 To run tests, simply use the `pytest` command installed in the previous step in your Renormalizer source code directory:
 ```
@@ -136,10 +137,13 @@ A few things to notice before we start:
 ## Install CUDA
 Install CUDA following the [official document](https://docs.nvidia.com/cuda/cuda-quick-start-guide/index.html). All CUDA version later than 8.0 (included) should be OK. Use Google well if you met any trouble while following the steps in the document. **Be sure to verify your installation**.
 
-> The computer cluster of our group has one node called `c91` equipped with 2 [V100](https://www.techpowerup.com/gpu-specs/tesla-v100-pcie-32-gb.c3184) GPU. CUDA has already been installed on the node and you can use the environment by `module` command.
+> The computer cluster of our group has two nodes called `c91` and `c92` equipped with 6 [V100](https://www.techpowerup.com/gpu-specs/tesla-v100-pcie-32-gb.c3184) GPUs in total. CUDA has already been installed on the nodes and you can use the environment by `module` command.
 
 ### (Optional) Install nvtop
 [`nvtop`](https://github.com/Syllo/nvtop) is a handy tool to monitor GPU usage. The installation procedure can be quite formidable if you are not familiar with how to use Git and install software from source files. Feel free to skip this step.
+
+> `nvtop` has also been installed on `c91` and `c92`.
+
 ## Install cupy
 After CUDA is installed and verified, you can install `cupy` using the following commands. Remember when you install something you have to make sure you're in the correct Python environment!
 ```
