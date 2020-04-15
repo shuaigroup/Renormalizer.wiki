@@ -113,7 +113,7 @@ Now, to install the required packages:
     ```
 4. install `qutip` (which depends on the dependencies) with:
     ```
-    pip install qutip==4.3.1
+    pip install qutip==4.4.1
     ```
     If you have any difficuties installing `qutip`, you'll probably wish to follow the [official guide](http://qutip.org/docs/latest/installation.html) to install the package with `conda`.
 ### Run tests
